@@ -219,7 +219,7 @@
 						id="team-label"
 						class="notes"
 					>
-						{project.team_people}
+						médialab members involved: {project.team_people}
 					</p>
 				</div>
 			</div>
