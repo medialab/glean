@@ -209,7 +209,11 @@
 						id="period-label"
 						class="notes"
 					>
-						<b>{project.year_begin === project.year_end ? project.year_begin : `${project.year_begin} - ${project.year_end}`}</b>
+            {#if project.year_begin === project.year_end || !project.year_end}
+              <b>{project.year_begin}</b>
+            {:else}
+              <b>{project.year_begin} - {project.year_end}</b>
+            {/if}
 					</p>
 					<p
 						id="team-label"
@@ -241,7 +245,7 @@
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  More info
+                  {project.link_label || 'More info'}
                 </a>
             </p>
           {/if}
