@@ -18,10 +18,11 @@
 
 	// GET THE FILE NAME WITHOUT THE EXTENSION FROM A FILE PATH
 	const stemFromFilePath = (filePath: string): string | null => {
-		const baseName = filePath.split('/').pop();
-		if (!baseName) return null;
-		const stem = baseName.replace(/\.[^.]+$/, '');
-		return stem || null;
+    return filePath.split('/').pop() || null;
+		// const baseName = filePath.split('/').pop();
+		// if (!baseName) return null;
+		// const stem = baseName.replace(/\.[^.]+$/, '');
+		// return stem || null;
 	};
 
 	// GET THE TEXT LABEL FOR AN IMAGE FROM THE FILE NAME
@@ -57,8 +58,8 @@
 
 	// A ROW IN THE MEDIA GRID
 	type MediaRow =
-		| { kind: 'video'; key: string; mediaFile: any; index: number }
-		| { kind: 'pdf'; key: string; mediaFile: any }
+		| { kind: 'video'; key: string; mediaFile: any; index: number, didascalia: string | null }
+		| { kind: 'pdf'; key: string; mediaFile: any, didascalia: string | null }
 		| { kind: 'image-full'; items: [MediaRowItem] }
 		| { kind: 'image-portrait'; items: [MediaRowItem] };
 
@@ -71,19 +72,20 @@
 
 		for (const key of orderedProjectMediaFiles) {
 			const mediaFile = data.projectMediaFiles[key];
-
+			const filePath = key.split('/').pop();
+			const didascalia = didascaliaFromFilePath(filePath);
 			// ADD A VIDEO ROW
 			if (key.toLowerCase().endsWith('.mp4') || key.toLowerCase().endsWith('.mov')) {
-				rows.push({ kind: 'video', key, mediaFile, index: videoIndex });
+				rows.push({ kind: 'video', key, mediaFile, index: videoIndex, didascalia });
 				videoIndex++;
 			// ADD A PDF ROW
 			} else if (key.endsWith('.pdf')) {
-				rows.push({ kind: 'pdf', key, mediaFile });
+				rows.push({ kind: 'pdf', key, mediaFile, didascalia });
 			// ADD AN IMAGE ROW
 			// DECIDE IF IT IS A LANDSCAPE IMAGE (FULL WIDTH) OR A PORTRAIT IMAGE (CENTERED)
 			} else if (!key.toLowerCase().includes('thumb') && key && isImageMetadata(mediaFile)) {
-				const filePath = key.split('/').pop();
-				const didascalia = didascaliaFromFilePath(filePath);
+				// const filePath = key.split('/').pop();
+				// const didascalia = didascaliaFromFilePath(filePath);
 				if (mediaFile.width > mediaFile.height) {
 					rows.push({ kind: 'image-full', items: [{ key, mediaFile, filePath, didascalia }] });
 				} else {
@@ -273,6 +275,14 @@
 							class:grayscale={$colorMode === 'dark'}
 						>
 						</video>
+            {#if row.didascalia}
+              <div
+                id="video-didascalia"
+                class="bottom-0 left-0 z-10 h-5 w-fit bg-(--permanent-white) px-1.25 text-[12px] text-(--permanent-black)"
+              >
+                <p class="notes">{row.didascalia}</p>
+              </div>
+            {/if}
 					</div>
 				<!-- PDF ROW -->
 				<!-- THE PDF VIEWER LETS THE USER FLIP THROUGH PAGES -->
@@ -288,6 +298,14 @@
 								scale={0.7}
 								twoPage={typeof window !== 'undefined' ? window.innerWidth >= 768 : false}
 							/>
+              {#if row.didascalia}
+              <div
+                id="video-didascalia"
+                class="bottom-0 left-0 z-10 h-5 w-fit bg-(--permanent-white) px-1.25 text-[12px] text-(--permanent-black)"
+              >
+                <p class="notes">{row.didascalia}</p>
+              </div>
+            {/if}
 						</div>
 					{/if}
 				<!-- LANDSCAPE IMAGE ROW -->
