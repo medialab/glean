@@ -16,8 +16,8 @@ team_people: >-
   Bruno Latour, Guillaume Plique, Benoît Verjat, Robin de Mourat, Donato Ricci, Christophe Leclercq, Heiko Müller,
   Pierre-Laurent Boulanger, Paul Girard, Pierre Jullian de la Fuente, Dario Rodighiero
 media_captions:
-  _documents/aime2.pdf: ''
-  aime1.jpg: ''
+  _documents/aime2.pdf: 'Hello'
+  aime1.jpg: 'Coucou'
   aime10.png: ''
   aime11.png: ''
   aime12.png: ''
