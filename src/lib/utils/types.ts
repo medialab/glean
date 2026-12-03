@@ -2,6 +2,7 @@ export type Project = {
 	title: string;
 	description: string;
 	link: string;
+  link_label?: string;
 	tag: string;
 	year_begin: string;
 	year_end?: string;
