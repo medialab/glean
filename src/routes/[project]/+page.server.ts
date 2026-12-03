@@ -83,7 +83,7 @@ export const load: PageServerLoad = async ({ params }) => {
 		}
 
 		const [projectMediaFiles, subGalleryMediaFiles, ditheredProjectMediaFiles] = await Promise.all([
-			resolveProjectMediaFiles(project.tag),
+      resolveProjectMediaFiles(project.tag),
 			resolveProjectImageFiles(
 				subGalleryModules as Record<string, ImageMetadataLoader>,
 				project.tag
@@ -93,8 +93,8 @@ export const load: PageServerLoad = async ({ params }) => {
 				project.tag
 			)
 		]);
-		const didascaliaByStem = buildDidascaliaByStem(project.media_captions || {});
 
+		const didascaliaByStem = buildDidascaliaByStem(project.media_captions || {});
 		const sourceThumbEntry = Object.entries(projectMediaFiles).find(
 			([key, value]) => key.toLowerCase().includes('thumb') && isImageMetadata(value)
 		);

@@ -33,7 +33,7 @@ const buildHomeCard = async (project: Project): Promise<HomeCardDTO | null> => {
 
 	const ditheredThumbKey = ditheredKeys.find((path) => path.toLowerCase().includes('thumb'));
 	const sourceThumbKey = sourceKeys.find((path) => path.toLowerCase().includes('thumb'));
-	const thumbnailMeta =
+  const thumbnailMeta =
 		(ditheredThumbKey
 			? await loadImageMetadata(homeDitheredMediaMetadataLoaders, ditheredThumbKey)
 			: null) ??
@@ -86,9 +86,14 @@ export const load: PageServerLoad = async () => {
 		const data: YamlData = extractYamlData() ?? { projects: [] };
 		const cards = (
 			await Promise.all(data.projects.map((project) => buildHomeCard(project)))
-		).filter((card): card is HomeCardDTO => card !== null);
+		).filter((card): card is HomeCardDTO => card !== null)
+    .sort((a, b) => {
+      const yearA = a.year_begin ?? '';
+      const yearB = b.year_begin ?? '';
+      return yearB.localeCompare(yearA);
+    });
 
-		return {
+    return {
 			cards
 		};
 	} catch (error) {
