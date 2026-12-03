@@ -209,7 +209,7 @@
 						id="period-label"
 						class="notes"
 					>
-						<b>{project.year_begin} - {project.year_end}</b>
+						<b>{project.year_begin === project.year_end ? project.year_begin : `${project.year_begin} - ${project.year_end}`}</b>
 					</p>
 					<p
 						id="team-label"
@@ -230,7 +230,21 @@
 				>
 					{project.description}
 				</p>
-
+        
+					{#if project.link}
+            <p
+              id="link-text"
+              class="pr-1.25 [display:-webkit-box] overflow-hidden text-ellipsis [-webkit-box-orient:vertical] -webkit-line-clamp-10 line-clamp-10 max-md:pr-0 max-md:-webkit-line-clamp-15 max-md:line-clamp-15 text-(--permanent-black) max-md:text-primary"
+            >
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  More info
+                </a>
+            </p>
+          {/if}
 			</div>
 		</div>
 
