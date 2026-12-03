@@ -1,0 +1,33 @@
+title: Re-enacting Machine Learning practices to inquiries into the moral issues they pose
+description: >-
+  As the number of ethical incidents associated with Machine Learning (ML) algorithms increases worldwide, many actors
+  are seeking to produce technical and legal tools to regulate the professional practices associated with these
+  technologies. However these tools, generally grounded either on lofty principles or on technical approaches, often
+  fail at addressing the complexity of the moral issues that ML-based systems are triggering. They are mostly based on a
+  ‘principled’ conception of morality where technical practices cannot be seen as more than mere means to be put at the
+  service of more valuable moral ends. We argue that it is necessary to localise ethical debates within the complex
+  entanglement of technical, legal and organisational entities from which ML moral issues stem. To expand the repertoire
+  of the approaches through which these issues might be addressed, we designed and tested an interview protocol based on
+  the re-enactment of data scientists’ daily ML practices. We asked them to recall and describe the crafting and
+  choosing of algorithms. Then, our protocol added two reflexivity-fostering elements to the situation: technical tools
+  to assess algorithms’ morality, based on incorporated ‘ethicality’ indicators; and a series of staged objections to
+  the aforementioned technical solutions to ML moral issues, made by factitious actors inspired by the data scientists’
+  daily environment. We used this protocol to observe how ML data scientists uncover associations with multiple
+  entities, to address moral issues from within the course of their technical practices. We thus reframe ML morality as
+  an inquiry into the uncertain options that practitioners face in the heat of technical activities. We propose to
+  institute moral enquiries both as a descriptive method serving to delineate alternative depictions of ML algorithms
+  when they are affected by moral issues and as a transformative method to propagate situated critical technical
+  practices within ML-building professional environments. 
+link: >-
+  https://medialab.sciencespo.fr/en/productions/2024-re-enacting-machine-learning-practices-to-enquire-into-the-moral-issues-they-pose-jean/
+tag: RE-IA
+team_people: Jean-Marie John Matthews, Robin de Mourat, Donato Ricci, Maxime Crépel
+year_begin: '2023'
+year_end: '2023'
+media_captions:
+  reenact-scenar-1.png: ''
+  reenact-scenar-2.png: ''
+  reenact-scenar-3.png: ''
+  reenacting_thumb.png: ''
+  reenacting-interface.jpeg: ''
+  reenacting-schema.jpeg: ''
